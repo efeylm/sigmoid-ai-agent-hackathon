@@ -65,3 +65,20 @@ export async function verifyAccessCode(code: string): Promise<boolean> {
   if (response.status === 401) return false
   throw new Error(`verify failed: ${response.status}`)
 }
+
+/** Saves a code from a shared link (?code=XXXX) and strips it from the address bar. */
+export function storeCodeFromUrl(): void {
+  const url = new URL(window.location.href)
+  const code = url.searchParams.get("code")
+  if (!code) return
+  setAccessCode(code)
+  url.searchParams.delete("code")
+  window.history.replaceState(null, "", url.toString())
+}
+
+/** True when no code is needed or the stored code is valid. Throws if the server is unreachable. */
+export async function hasAccess(): Promise<boolean> {
+  if (!(await isAccessCodeRequired())) return true
+  const code = getAccessCode()
+  return code !== null && (await verifyAccessCode(code))
+}
