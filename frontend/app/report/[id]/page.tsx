@@ -5,6 +5,7 @@ import { useParams } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft, Download, FileText, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { AiDisclaimer } from "@/components/ai-disclaimer"
 import { apiFetch } from "@/lib/api/access"
 
 
@@ -98,6 +99,8 @@ export default function ReportDetailPage() {
                     </div>
                 </div>
             </header>
+
+            <AiDisclaimer className="shrink-0 border-b border-white/10 bg-[#0a0e1a] px-4 py-2 text-center" />
 
             {/* --- Main Content: PDF Viewer --- */}
             <main className="flex-1 bg-[#111827] relative w-full h-full">

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Activity, Calendar, Download, Eye, FileText, Search, Trash2, Clock, MoreVertical } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { AiDisclaimer } from "@/components/ai-disclaimer"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -107,7 +108,8 @@ export default function HistoryPage() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
                     <div>
                         <h1 className="text-3xl font-bold text-white mb-2">Geçmiş Raporlar</h1>
-                        <p className="text-gray-400">Tamamlanan tüm analizlerinize buradan erişebilirsiniz.</p>
+                        <p className="text-gray-400">Tamamlanan tüm analizlere buradan erişebilirsiniz.</p>
+                        <AiDisclaimer className="mt-2" />
                     </div>
 
                     <div className="relative w-full md:w-96">

@@ -10,7 +10,7 @@ from datetime import datetime
 from app.db import get_db
 from app.agents.report_agent import ReportAgent, SearchAgentType
 from app.services.pdf_service import PDFService
-from app.security import limit_costly_request
+from app.security import limit_costly_request, require_access_code
 
 # Configure logging
 logger = logging.getLogger(__name__)
@@ -45,7 +45,12 @@ def remove_file(path: str):
     except Exception:
         pass
 
-@router.post("/generate", response_class=FileResponse, dependencies=[Depends(limit_costly_request)])
+# Only generation needs the access code (checked before the limit is counted); saved reports are public
+@router.post(
+    "/generate",
+    response_class=FileResponse,
+    dependencies=[Depends(require_access_code), Depends(limit_costly_request)],
+)
 async def generate_agentic_report(
     request: ReportRequest, 
     background_tasks: BackgroundTasks,

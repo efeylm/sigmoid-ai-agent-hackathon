@@ -7,7 +7,6 @@
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
 
 const STORAGE_KEY = "accessCode"
-export const ACCESS_INVALID_EVENT = "access-code-invalid"
 
 export function getAccessCode(): string | null {
   try {
@@ -40,10 +39,7 @@ export async function apiFetch(path: string, init: RequestInit = {}): Promise<Re
   if (code) headers.set("X-Access-Code", code)
 
   const response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers })
-  if (response.status === 401) {
-    clearAccessCode()
-    window.dispatchEvent(new Event(ACCESS_INVALID_EVENT))
-  }
+  if (response.status === 401) clearAccessCode()
   return response
 }
 

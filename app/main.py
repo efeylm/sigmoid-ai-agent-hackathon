@@ -52,7 +52,8 @@ app.add_middleware(
 )
 
 # Include routers
-# Every /api route except /api/auth/status requires a valid access code
+# Every /api route requires a valid access code, except /api/auth/status and
+# reading saved reports (/api/report/list, /{id}, /{id}/pdf)
 protected = [Depends(require_access_code)]
 app.include_router(auth.router, prefix="/api")
 app.include_router(health.router)
@@ -77,7 +78,6 @@ app.include_router(
     report.router,
     prefix="/api/report",
     tags=["Agentic Report Generator"],
-    dependencies=protected,
 )
 
 if __name__ == "__main__":

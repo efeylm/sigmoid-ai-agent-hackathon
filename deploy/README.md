@@ -31,7 +31,7 @@ REPORT_DAILY_LIMIT_PER_IP=5
 REPORT_DAILY_LIMIT_TOTAL=30
 ```
 - Birden fazla kod virgülle verilebilir (`APP_ACCESS_CODE=cv2026,mulakat`): birini kaldırınca sadece o kod geçersiz olur.
-- Ana sayfa herkese açıktır; kod "Rapor Oluştur"a basınca ve geçmiş raporlar açılırken sorulur.
+- Ana sayfa herkese açıktır; geçmiş raporlar da kodsuz görüntülenir. Kod yalnızca "Rapor Oluştur"a basınca sorulur.
 - Doğrudan açılan link: `https://<vercel-adresin>/?code=kodun-buraya` (kod tarayıcıda saklanır, adres çubuğundan silinir).
 - Limitler günlük, gece yarısı sıfırlanır; `0` sınırsız demektir.
 

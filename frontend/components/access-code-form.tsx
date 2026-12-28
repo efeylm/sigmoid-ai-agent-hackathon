@@ -8,13 +8,12 @@ import { setAccessCode, verifyAccessCode } from "@/lib/api/access"
 
 interface AccessCodeFormProps {
   description: string
-  notice?: string | null
   onSuccess: () => void
   onCancel?: () => void
 }
 
 /** Asks for the access code, checks it against the backend and stores it. */
-export function AccessCodeForm({ description, notice, onSuccess, onCancel }: AccessCodeFormProps) {
+export function AccessCodeForm({ description, onSuccess, onCancel }: AccessCodeFormProps) {
   const [code, setCode] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
@@ -39,8 +38,6 @@ export function AccessCodeForm({ description, notice, onSuccess, onCancel }: Acc
     }
   }
 
-  const message = error ?? notice
-
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="flex flex-col items-center gap-2 text-center">
@@ -60,7 +57,7 @@ export function AccessCodeForm({ description, notice, onSuccess, onCancel }: Acc
         onChange={(e) => setCode(e.target.value)}
         className="bg-white/5 border-white/20 text-white placeholder:text-gray-500"
       />
-      {message && <p role="alert" className="text-sm text-red-400">{message}</p>}
+      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
       <Button type="submit" disabled={submitting || !code.trim()} className="bg-orange-600 text-white hover:bg-orange-700">
         {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Devam et"}
       </Button>
