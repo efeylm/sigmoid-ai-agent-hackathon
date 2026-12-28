@@ -7,7 +7,6 @@
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
 
 const STORAGE_KEY = "accessCode"
-export const ACCESS_INVALID_EVENT = "access-code-invalid"
 
 export function getAccessCode(): string | null {
   try {
@@ -40,10 +39,7 @@ export async function apiFetch(path: string, init: RequestInit = {}): Promise<Re
   if (code) headers.set("X-Access-Code", code)
 
   const response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers })
-  if (response.status === 401) {
-    clearAccessCode()
-    window.dispatchEvent(new Event(ACCESS_INVALID_EVENT))
-  }
+  if (response.status === 401) clearAccessCode()
   return response
 }
 
@@ -64,4 +60,21 @@ export async function verifyAccessCode(code: string): Promise<boolean> {
   if (response.ok) return true
   if (response.status === 401) return false
   throw new Error(`verify failed: ${response.status}`)
+}
+
+/** Saves a code from a shared link (?code=XXXX) and strips it from the address bar. */
+export function storeCodeFromUrl(): void {
+  const url = new URL(window.location.href)
+  const code = url.searchParams.get("code")
+  if (!code) return
+  setAccessCode(code)
+  url.searchParams.delete("code")
+  window.history.replaceState(null, "", url.toString())
+}
+
+/** True when no code is needed or the stored code is valid. Throws if the server is unreachable. */
+export async function hasAccess(): Promise<boolean> {
+  if (!(await isAccessCodeRequired())) return true
+  const code = getAccessCode()
+  return code !== null && (await verifyAccessCode(code))
 }

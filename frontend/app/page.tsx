@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -12,6 +12,8 @@ import { DateRange } from "react-day-picker"
 import { subYears } from "date-fns"
 import { SearchAgentType } from "@/lib/types/report"
 import { generateReport, ReportAPIError } from "@/lib/api/report-api"
+import { hasAccess, storeCodeFromUrl } from "@/lib/api/access"
+import { AccessCodeDialog } from "@/components/access-code-dialog"
 
 export default function HomePage() {
   const router = useRouter()
@@ -22,14 +24,40 @@ export default function HomePage() {
   const [agentChoice, setAgentChoice] = useState<SearchAgentType>("TAVILY")
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [askCode, setAskCode] = useState(false)
+
+  // A shared link (?code=XXXX) unlocks report generation without asking
+  useEffect(() => {
+    storeCodeFromUrl()
+  }, [])
 
   const today = new Date()
   const minDate = new Date("2022-01-01")
   const threeYearsAgo = subYears(today, 3)
   const isFormValid = companyName.trim().length > 0 && date?.from && date?.to
 
-  const handleGenerateReport = async (e: React.FormEvent) => {
+  // The site is open to everyone; the access code is only asked for here
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!isFormValid || isLoading) return
+
+    setIsLoading(true)
+    setError(null)
+    try {
+      if (!(await hasAccess())) {
+        setAskCode(true)
+        setIsLoading(false)
+        return
+      }
+    } catch {
+      setError("Sunucuya ulaşılamadı. Lütfen biraz sonra tekrar deneyin.")
+      setIsLoading(false)
+      return
+    }
+    await handleGenerateReport()
+  }
+
+  const handleGenerateReport = async () => {
     if (!isFormValid || !date?.from || !date?.to) return
 
     setIsLoading(true)
@@ -76,6 +104,15 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#151a30] text-white">
+      {askCode && (
+        <AccessCodeDialog
+          onClose={() => setAskCode(false)}
+          onSuccess={() => {
+            setAskCode(false)
+            handleGenerateReport()
+          }}
+        />
+      )}
       {/* Navigation */}
       <header className="border-b border-white/10">
         <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -133,7 +170,7 @@ export default function HomePage() {
           <div className="bg-[#111827] border border-white/10 rounded-2xl p-6 md:p-8 shadow-2xl shadow-orange-900/10 relative z-10">
             <h2 className="text-4xl font-bold mb-6 text-center">Analize Başlayın</h2>
 
-            <form onSubmit={handleGenerateReport} className="grid xl:grid-cols-[1.5fr,1fr,1.2fr,auto] gap-4 items-center">
+            <form onSubmit={handleSubmit} className="grid xl:grid-cols-[1.5fr,1fr,1.2fr,auto] gap-4 items-center">
 
               {/* 1. KISIM: ŞİRKET ADI */}
               <div className="relative w-full">

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, Download, FileText, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { AiDisclaimer } from "@/components/ai-disclaimer"
 
 /**
  * Report Page - Displays the generated PDF report
@@ -94,6 +95,8 @@ export default function ReportPage() {
           </div>
         </div>
       </header>
+
+      <AiDisclaimer className="shrink-0 border-b border-white/10 bg-[#0a0e1a] px-4 py-2 text-center" />
 
       {/* --- Main Content: PDF Viewer --- */}
       <main className="flex-1 bg-[#111827] relative w-full h-full">

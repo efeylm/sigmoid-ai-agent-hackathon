@@ -217,6 +217,15 @@ class PDFService:
                     font-family: monospace;
                 }}
                 
+                .disclaimer {{
+                    background-color: #fff8e1;
+                    border-left: 4px solid #f1c40f;
+                    padding: 8px 12px;
+                    margin-bottom: 20px;
+                    font-size: 9pt;
+                    color: #555;
+                }}
+                
                 .footer {{
                     margin-top: 50px;
                     font-size: 9pt;
@@ -249,12 +258,16 @@ class PDFService:
                 </div>
             </div>
             
+            <div class="disclaimer">
+                Bu rapor yapay zeka tarafından otomatik üretilmiştir, hata içerebilir.
+            </div>
+            
             <div class="content">
                 {html_body}
             </div>
             
             <div class="footer">
-                Bu rapor AI Agent tarafından otomatik oluşturulmuştur.<br>
+                Bu rapor yapay zeka tarafından otomatik üretilmiştir, hata içerebilir.<br>
                 Resmi belge niteliği taşımaz, sadece istihbarat amaçlıdır.
             </div>
         </body>
