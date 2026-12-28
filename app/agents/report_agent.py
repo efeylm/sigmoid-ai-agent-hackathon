@@ -1,7 +1,7 @@
 import json
 import logging
 import time
-import httpx
+from openai import Timeout
 from enum import Enum
 from typing import List, Optional, Dict, Any
 from langchain_core.tools import tool
@@ -117,7 +117,7 @@ class ReportAgent:
         self.llm = get_chat_llm(
             temperature=0,
             max_tokens=10000,
-            timeout=httpx.Timeout(300.0, connect=60.0),
+            timeout=Timeout(300.0, connect=60.0),
             max_retries=3,
         )
         self.tools = [search_tavily, search_google, search_sicil_gazetesi, search_tender_bans]

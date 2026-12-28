@@ -27,6 +27,10 @@ services:
       DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/ai_agent_db
       DEBUG: "False"
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    # Report images are read again whenever a saved report is opened
+    volumes:
+      - news_images_tavily:/app/haber_gorselleri_tavily
+      - news_images_google:/app/haber_gorselleri_google
     # Chromium needs more shared memory than Docker's 64 MB default
     shm_size: "1gb"
     depends_on:
@@ -51,5 +55,7 @@ services:
 
 volumes:
   postgres_data:
+  news_images_tavily:
+  news_images_google:
   caddy_data:
   caddy_config:
