@@ -14,6 +14,7 @@ import { SearchAgentType } from "@/lib/types/report"
 import { generateReport, ReportAPIError } from "@/lib/api/report-api"
 import { hasAccess, storeCodeFromUrl } from "@/lib/api/access"
 import { AccessCodeDialog } from "@/components/access-code-dialog"
+import { ReportProgress } from "@/components/report-progress"
 
 export default function HomePage() {
   const router = useRouter()
@@ -25,6 +26,7 @@ export default function HomePage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [askCode, setAskCode] = useState(false)
+  const [isGenerating, setIsGenerating] = useState(false)
 
   // A shared link (?code=XXXX) unlocks report generation without asking
   useEffect(() => {
@@ -61,6 +63,7 @@ export default function HomePage() {
     if (!isFormValid || !date?.from || !date?.to) return
 
     setIsLoading(true)
+    setIsGenerating(true)
     setError(null)
 
     try {
@@ -99,11 +102,13 @@ export default function HomePage() {
       }
       // Only reset loading on error - on success we navigate away
       setIsLoading(false)
+      setIsGenerating(false)
     }
   }
 
   return (
     <div className="min-h-screen bg-[#151a30] text-white">
+      {isGenerating && <ReportProgress companyName={companyName} />}
       {askCode && (
         <AccessCodeDialog
           onClose={() => setAskCode(false)}
