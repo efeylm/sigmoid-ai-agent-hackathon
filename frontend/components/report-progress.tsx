@@ -52,7 +52,7 @@ export function ReportProgress({ companyName }: { companyName: string }) {
       className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-[#0a0e1a] text-white backdrop:bg-transparent"
     >
       <div className="flex min-h-full flex-col items-center justify-center gap-6 px-4 py-8 text-center">
-        <svg viewBox="-200 -170 400 350" aria-hidden="true" className="w-full max-w-[420px]">
+        <svg viewBox="-200 -170 400 350" aria-hidden="true" className="w-full max-w-[420px] overflow-visible">
           <defs>
             <radialGradient id="scan-core">
               <stop offset="0%" stopColor="#ffb27a" />
